@@ -1,0 +1,47 @@
+.card {
+  padding: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  width: 180px;
+  transition: box-shadow 0.2s;
+  min-height: 170px;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* 影を付ける */
+  transform: translateY(-2px);
+}
+
+.button {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #1d4ed8;  /* 乗せると少し濃い青に */
+}
+
+.name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 0 8px 0;
+}
+
+.price {
+  color: #e8500e;
+  font-size: 16px;
+  margin: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.stock {
+  color: #666666;
+  font-size: 14px;
+  margin: 0;
+}
