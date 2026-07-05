@@ -1,26 +1,25 @@
-import React from "react";
-// moduleと記載したcssは使いたい部品で、読み込む必要があります！必ずです！😊
+import { Package } from "lucide-react";
+import CategoryTag from "./CategoryTag";
+import PriceTag from "./PriceTag";
+import StatusBadge from "./StatusBadge";
+import Button from "./Button";
 import styles from "./ProductCard.module.css";
-import { Package, Pencil,BicepsFlexed } from "lucide-react";
 
-const ProductCard = ({ name, price, stock }) => {
+const ProductCard = ({ name, price, stock, category }) => {
   return (
     <div className={styles.card}>
-      <h2 className={styles.name}>{name}</h2>
-       <Package size={18} /> {name}
-      <p className={styles.price}>¥{price}</p>
-      {stock === 0 ? (
-        <p className={styles.stock}>在庫切れ</p>
-      ) : (
-        <p className={styles.stock}>在庫 {stock}</p>
-      )}
-      <button className={styles.button}>
-      <BicepsFlexed />
-        <Pencil size={14} /> 編集
-      </button>
-
+      <h3 className={styles.name}>
+        <Package size={18} /> {name}
+      </h3>
+      <CategoryTag label={category} />
+      <PriceTag price={price} />
+      <StatusBadge stock={stock} />
+      <div className={styles.actions}>
+        <Button label="編集" variant="primary" />
+        <Button label="削除" variant="danger" />
+      </div>
     </div>
   );
-}
+};
 
 export default ProductCard;

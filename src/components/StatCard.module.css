@@ -1,0 +1,30 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.icon {
+  color: #4f46e5;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 12px;
+  color: #666666;
+  margin: 0 0 4px 0;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}

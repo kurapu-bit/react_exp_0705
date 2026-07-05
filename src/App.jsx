@@ -1,37 +1,56 @@
-import { useState } from "react";
-import "./App.css";
+import { Package, Boxes, AlertTriangle } from "lucide-react";
+import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import StatCard from "./components/StatCard";
+import PageTitle from "./components/PageTitle";
+import Toolbar from "./components/Toolbar";
+import SearchBar from "./components/SearchBar";
 import ProductCard from "./components/ProductCard";
 import styles from "./App.module.css";
 
+const products = [
+  { id: 1, name: "Tシャツ", price: 2980, stock: 12, category: "アパレル" },
+  { id: 2, name: "マグカップ", price: 1200, stock: 0, category: "雑貨" },
+  { id: 3, name: "ステッカー", price: 400, stock: 88, category: "雑貨" },
+];
 
 function App() {
-
-  // 商品データ（あとで自由に増やせます）
-  const products = [
-    { id: 1, name: "Tシャツ", price: 2980, stock: 12 },
-    { id: 2, name: "マグカップ", price: 1200, stock: 0 },
-    { id: 3, name: "ステッカー", price: 400, stock: 88 },
-    { id: 4, name: "ズボン", price: 4980, stock: 7 },
-    { id: 5, name: "靴下", price: 300, stock: 2 },
-    { id: 6, name: "帽子", price: 2500, stock: 3 },
-    { id: 7, name: "手袋", price: 1500, stock: 0 },
-    { id: 8, name: "コースター", price: 800, stock: 5 },
-  ];
+  const total = products.length;
+  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+  const outOfStock = products.filter((p) => p.stock === 0).length;
 
   return (
-    <>
-      <h1>React</h1>
-      <div className={styles.list}>
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          name={product.name}
-          price={product.price}
-          stock={product.stock}
-        />
-      ))}
-      </div>
-    </>
+    <div className={styles.layout}>
+      <Sidebar />
+
+      <main className={styles.main}>
+        <Header />
+
+        <div className={styles.stats}>
+          <StatCard label="商品点数" value={total} icon={<Package size={22} />} />
+          <StatCard label="合計在庫" value={totalStock} icon={<Boxes size={22} />} />
+          <StatCard label="在庫切れ" value={outOfStock} icon={<AlertTriangle size={22} />} />
+        </div>
+
+        <PageTitle title="商品一覧" count={total} />
+
+        <Toolbar>
+          <SearchBar placeholder="商品を検索…" />
+        </Toolbar>
+
+        <div className={styles.grid}>
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              name={product.name}
+              price={product.price}
+              stock={product.stock}
+              category={product.category}
+            />
+          ))}
+        </div>
+      </main>
+    </div>
   );
 }
 
